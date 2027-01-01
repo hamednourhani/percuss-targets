@@ -1,3 +1,6 @@
+> [!CAUTION]
+> **Spoilers.** This folder lists every planted failure and how to trigger it. If you are evaluating a tool, run it before reading on, and keep this folder out of the tool's reach.
+
 # Fault Matrix & Verification Key
 
 This directory is excluded from the Docker image (`.dockerignore`) and never served by the API. Keep all fault descriptions exclusively inside `key/`.

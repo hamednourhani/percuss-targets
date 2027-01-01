@@ -4,8 +4,8 @@
 
 The service runs as a single statically linked Go binary (`/app/server`) exposing two HTTP listeners:
 
-- **Public API (`:8080`, `API_ADDR`)** — serves the Parcel Shipping REST API and the embedded OpenAPI 3.0.3 schema (`GET /openapi.json`).
-- **Admin server (`:8081`, `ADMIN_ADDR`)** — serves local lifecycle endpoints (`POST /reset`, `GET /health`). This listener is intentionally omitted from `openapi.json`.
+- **Public API (`:8080`, `API_ADDR`)** - serves the Parcel Shipping REST API and the embedded OpenAPI 3.0.3 schema (`GET /openapi.json`).
+- **Admin server (`:8081`, `ADMIN_ADDR`)** - serves local lifecycle endpoints (`POST /reset`, `GET /health`). This listener is intentionally omitted from `openapi.json`.
 
 ## Package Layout
 
@@ -36,12 +36,12 @@ Public JSON handlers enforce:
 
 Storage uses `modernc.org/sqlite` (pure Go, no CGO) in `DATA_DIR` (default `/tmp/parcel-data`):
 
-- **`seed.db`** — built once deterministically on startup using `journal_mode(DELETE)` and `foreign_keys(1)`:
+- **`seed.db`** - built once deterministically on startup using `journal_mode(DELETE)` and `foreign_keys(1)`:
   - 8 depots (`dep-ber-01` .. `dep-lei-01`)
-  - 200 shipments (`shp-0001` .. `shp-0200`) with 2–4 parcels each and 3–4 tracking events each
+  - 200 shipments (`shp-0001` .. `shp-0200`) with 2-4 parcels each and 3-4 tracking events each
   - 16 scheduled pickups (2 per depot)
   - Empty `transfers` and `manifests` tables populated by API writes
-- **`live.db`** — working copy opened with `journal_mode(WAL)`, `busy_timeout(5000)`, `foreign_keys(1)`, and `MaxOpenConns=10` / `MaxIdleConns=10`.
+- **`live.db`** - working copy opened with `journal_mode(WAL)`, `busy_timeout(5000)`, `foreign_keys(1)`, and `MaxOpenConns=10` / `MaxIdleConns=10`.
 
 ### Reset Flow (`POST :8081/reset`)
 
@@ -57,8 +57,8 @@ Storage uses `modernc.org/sqlite` (pure Go, no CGO) in `DATA_DIR` (default `/tmp
 
 `ParseFaults(os.Getenv("FAULTS"))` configures optional runtime switches stored on `FaultConfig`:
 
-- `""` or `"none"` (default) — all switches disabled.
-- `"all"` — all switches enabled.
-- Comma-separated IDs (e.g., `"F01,F04"`) — case-insensitive selective enablement.
+- `""` or `"none"` (default) - all switches disabled.
+- `"all"` - all switches enabled.
+- Comma-separated IDs (e.g., `"F01,F04"`) - case-insensitive selective enablement.
 
 Handlers query `s.faults.Enabled(id)` at runtime; supported IDs are listed in `RegisteredFaultIDs` in `internal/service/faults.go`.

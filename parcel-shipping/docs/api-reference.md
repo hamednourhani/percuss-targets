@@ -56,12 +56,12 @@ Not included in `openapi.json`:
 
 ## Status Codes
 
-- `200 OK` / `201 Created` — successful read or creation.
-- `400 Bad Request` — invalid JSON, unknown fields, trailing data, or validation failure.
-- `404 Not Found` — referenced `depot_id` or shipment `id` does not exist.
-- `409 Conflict` — shipment cannot be cancelled in its current status.
-- `413 Payload Too Large` — request body exceeds `5 MB`.
-- `500 Internal Server Error` / `503 Service Unavailable` — server or database error.
+- `200 OK` / `201 Created` - successful read or creation.
+- `400 Bad Request` - invalid JSON, unknown fields, trailing data, or validation failure.
+- `404 Not Found` - referenced `depot_id` or shipment `id` does not exist.
+- `409 Conflict` - shipment cannot be cancelled in its current status.
+- `413 Payload Too Large` - request body exceeds `5 MB`.
+- `500 Internal Server Error` / `503 Service Unavailable` - server or database error.
 
 ## Keeping `openapi.json` Accurate
 

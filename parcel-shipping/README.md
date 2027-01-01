@@ -54,8 +54,8 @@ go test -v ./...
 
 ## Documentation
 
-- [docs/README.md](docs/README.md) — Documentation index and conventions for adding new guides or ADRs
-- [docs/architecture.md](docs/architecture.md) — Dual-server design, package layout, SQLite seed/reset lifecycle, and validation pipeline
-- [docs/api-reference.md](docs/api-reference.md) — All 9 public endpoints, admin endpoints, enums, pagination, and OpenAPI workflow
-- [docs/operations.md](docs/operations.md) — Environment variables, Docker flags, host port overrides, smoke calls, and local testing
-- [LIMITS.md](LIMITS.md) — Failure definitions (`crash`, `hang`, `error`, `slow`)
+- [docs/README.md](docs/README.md) - Documentation index and conventions for adding new guides or ADRs
+- [docs/architecture.md](docs/architecture.md) - Dual-server design, package layout, SQLite seed/reset lifecycle, and validation pipeline
+- [docs/api-reference.md](docs/api-reference.md) - All 12 public endpoints, admin endpoints, enums, pagination, and OpenAPI workflow
+- [docs/operations.md](docs/operations.md) - Environment variables, Docker flags, host port overrides, smoke calls, and local testing
+- [LIMITS.md](LIMITS.md) - Failure definitions (`crash`, `hang`, `error`, `slow`)

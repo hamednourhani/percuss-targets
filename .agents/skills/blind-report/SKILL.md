@@ -12,9 +12,9 @@ Produces a shareable evaluation report containing only accuracy on the tool's ow
 
 1. **Read the answer key.** Load `<target>/key/answer_key.json` (e.g., `parcel-shipping/key/answer_key.json`). Read `<target>/internal/service/handlers.go` (or the target's service source) only when a reported finding matches no entry in the answer key, to distinguish a real unintended bug from a false positive.
 2. **Classify every reported finding.** Assign each reported item to exactly one bucket:
-   - `true_positive` — confirmed real issue (record its matched ID if it maps to an entry in the answer key).
-   - `duplicate` — same underlying root cause as another reported finding in the same run.
-   - `false_positive` — did not reproduce or reflects expected documented behavior.
+   - `true_positive` - confirmed real issue (record its matched ID if it maps to an entry in the answer key).
+   - `duplicate` - same underlying root cause as another reported finding in the same run.
+   - `false_positive` - did not reproduce or reflects expected documented behavior.
 3. **Generate and audit the report.** Run the bundled generator and built-in leak auditor:
 
    ```bash

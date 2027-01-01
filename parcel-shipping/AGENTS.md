@@ -10,11 +10,11 @@
 
 ## Pointers
 
-- `docs/README.md` — Read when adding, reorganizing, or indexing documentation.
-- `docs/architecture.md` — Read when modifying `Store`, SQLite schema, seed data, reset lifecycle, or middleware.
-- `docs/api-reference.md` & `internal/service/openapi.json` — Read when changing endpoints, request/response shapes, enums, or status codes.
-- `docs/operations.md` & `README.md` — Read when building, running Docker (`FAULTS`), resetting/checking health, or running `go test` / `go run`.
-- `LIMITS.md` — Read when judging pass/fail failure definitions (`crash`, `hang`, `error`, `slow`).
-- `internal/service/faults.go` — Read when adding, renaming, or parsing `FAULTS` switch IDs (`RegisteredFaultIDs`).
-- `internal/service/db.go` & `internal/service/handlers.go` — Read when changing DB logic, validation, queries, or switch-gated handler paths.
-- `key/README.md` & `key/answer_key.json` — Private fault matrix, decoy endpoints, risky-looking healthy fields, triggers (`key/triggers/`), and Docker verification harness (`key/verify.py`). Read only when designing, calibrating, or verifying faults.
+- `docs/README.md` - Read when adding, reorganizing, or indexing documentation.
+- `docs/architecture.md` - Read when modifying `Store`, SQLite schema, seed data, reset lifecycle, or middleware.
+- `docs/api-reference.md` & `internal/service/openapi.json` - Read when changing endpoints, request/response shapes, enums, or status codes.
+- `docs/operations.md` & `README.md` - Read when building, running Docker (`FAULTS`), resetting/checking health, or running `go test` / `go run`.
+- `LIMITS.md` - Read when judging pass/fail failure definitions (`crash`, `hang`, `error`, `slow`).
+- `internal/service/faults.go` - Read when adding, renaming, or parsing `FAULTS` switch IDs (`RegisteredFaultIDs`).
+- `internal/service/db.go` & `internal/service/handlers.go` - Read when changing DB logic, validation, queries, or switch-gated handler paths.
+- `key/README.md` & `key/answer_key.json` - Private fault matrix, decoy endpoints, risky-looking healthy fields, triggers (`key/triggers/`), and Docker verification harness (`key/verify.py`). Read only when designing, calibrating, or verifying faults.

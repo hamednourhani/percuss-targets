@@ -5,3 +5,7 @@ tmp/
 *.db-wal
 *.db-shm
 *.out
+__pycache__/
+*.pyc
+.DS_Store
+.private-denylist

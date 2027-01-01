@@ -1,0 +1,8 @@
+# Default owner for everything
+* @hamednourhani
+
+# Protected governance, verification, docs, and private answer-key paths
+/scripts/check.sh @hamednourhani
+/scripts/verify_repo.py @hamednourhani
+/docs/ @hamednourhani
+/*/key/ @hamednourhani

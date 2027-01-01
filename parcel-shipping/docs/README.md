@@ -4,10 +4,10 @@ Technical documentation for the Parcel Shipping API.
 
 ## Index
 
-- [architecture.md](architecture.md) — Runtime topology, package layout, SQLite schema, deterministic seed data, reset lifecycle, and request handling pipeline.
-- [api-reference.md](api-reference.md) — Public HTTP endpoints, query parameters, request/response shapes, enums, status codes, and OpenAPI workflow.
-- [operations.md](operations.md) — Docker build/run commands, environment variables, resource limits, admin endpoints, host port overrides, local development, and testing.
-- [LIMITS.md](../LIMITS.md) — Service failure criteria (`crash`, `hang`, `error`, `slow`).
+- [architecture.md](architecture.md) - Runtime topology, package layout, SQLite schema, deterministic seed data, reset lifecycle, and request handling pipeline.
+- [api-reference.md](api-reference.md) - Public HTTP endpoints, query parameters, request/response shapes, enums, status codes, and OpenAPI workflow.
+- [operations.md](operations.md) - Docker build/run commands, environment variables, resource limits, admin endpoints, host port overrides, local development, and testing.
+- [LIMITS.md](../LIMITS.md) - Service failure criteria (`crash`, `hang`, `error`, `slow`).
 
 ## Conventions for Extending Docs
 

@@ -4,7 +4,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/hamednourhani/percuss-targets)](https://github.com/hamednourhani/percuss-targets/commits/main)
 [![Go](https://img.shields.io/badge/Go-1.24-00ADD8?logo=go&logoColor=white)](parcel-shipping/go.mod)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.3-6BA539?logo=openapiinitiative&logoColor=white)](parcel-shipping/internal/service/openapi.json)
 [![Docker](https://img.shields.io/badge/Docker-1%20CPU%20%2F%20512%20MB-2496ED?logo=docker&logoColor=white)](parcel-shipping/Dockerfile)
 [![SQLite](https://img.shields.io/badge/SQLite-embedded-003B57?logo=sqlite&logoColor=white)](parcel-shipping/docs/architecture.md)
 [![Docs](https://img.shields.io/badge/docs-read-blue)](docs/README.md)

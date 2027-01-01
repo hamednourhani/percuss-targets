@@ -8,6 +8,9 @@
 [![SQLite](https://img.shields.io/badge/SQLite-embedded-003B57?logo=sqlite&logoColor=white)](parcel-shipping/docs/architecture.md)
 [![Docs](https://img.shields.io/badge/docs-read-blue)](docs/README.md)
 
+> [!WARNING]
+> **Broken on purpose.** These services contain deliberate failures. Run them only on your own machine and never deploy them. The answer keys (`<target>/key/`) are spoilers: test first, read them afterwards.
+
 **Realistic, resource-bounded REST services for evaluating automated API reliability and edge-case discovery tools.**
 
 `percuss-targets` provides self-contained HTTP services packaged for reproducible local testing under strict CPU and memory limits. Each target ships an OpenAPI schema, clear failure criteria (`LIMITS.md`), deterministic state seeding, and a sub-second reset mechanism. Runtime switches let you run a clean baseline or enable selected failure modes without rebuilding.

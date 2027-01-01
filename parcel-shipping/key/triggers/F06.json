@@ -1,0 +1,61 @@
+{
+  "claim": "Repeated duplicate exception events block subsequent tracking event requests",
+  "breaks": "hang",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/shipments",
+      "json": {
+        "depot_id": "dep-ber-01",
+        "destination_zone": "DE-BE",
+        "service_level": "standard",
+        "parcels": [
+          {
+            "weight_kg": 1.5,
+            "length_cm": 20,
+            "width_cm": 15,
+            "height_cm": 10
+          }
+        ]
+      },
+      "repeat": 1,
+      "parallel": 1,
+      "save": {
+        "sid": "/id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/shipments/{sid}/events",
+      "json": {
+        "event_type": "exception",
+        "depot_id": "dep-ber-01",
+        "note": "Barcode unreadable"
+      },
+      "repeat": 1,
+      "parallel": 1
+    },
+    {
+      "method": "POST",
+      "path": "/shipments/{sid}/events",
+      "json": {
+        "event_type": "exception",
+        "depot_id": "dep-ber-01",
+        "note": "Barcode unreadable"
+      },
+      "repeat": 10,
+      "parallel": 1
+    },
+    {
+      "method": "POST",
+      "path": "/shipments/{sid}/events",
+      "json": {
+        "event_type": "picked_up",
+        "depot_id": "dep-ber-01",
+        "note": "Rescan"
+      },
+      "repeat": 1,
+      "parallel": 1
+    }
+  ]
+}

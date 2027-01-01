@@ -1,0 +1,17 @@
+{
+  "claim": "Wide daily report date range at 1-minute resolution exhausts memory",
+  "breaks": "crash",
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/reports/daily",
+      "query": {
+        "from": "1980-01-01",
+        "to": "2030-12-31",
+        "interval_minutes": "1"
+      },
+      "repeat": 1,
+      "parallel": 1
+    }
+  ]
+}

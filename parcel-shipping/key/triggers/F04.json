@@ -1,0 +1,16 @@
+{
+  "claim": "Maximum page size on shipment listing degrades median response time",
+  "breaks": "slow",
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/shipments",
+      "query": {
+        "limit": "200",
+        "offset": "0"
+      },
+      "repeat": 5,
+      "parallel": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "F07",
+  "breaks": "error",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/quotes",
+      "json": {
+        "destination_zones": ["DE-BE"],
+        "service_level": "economy",
+        "parcels": [
+          {
+            "weight_kg": 0.2,
+            "length_cm": 10,
+            "width_cm": 10,
+            "height_cm": 5
+          }
+        ]
+      }
+    }
+  ]
+}

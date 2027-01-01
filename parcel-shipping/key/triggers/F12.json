@@ -1,0 +1,18 @@
+{
+  "id": "F12",
+  "breaks": "slow",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/manifests",
+      "repeat": 25,
+      "parallel": 25,
+      "json": {
+        "depot_id": "dep-ber-01",
+        "manifest_date": "2026-12-31",
+        "batch_code": "peak-01",
+        "shipment_ids": ["shp-0001", "shp-0002"]
+      }
+    }
+  ]
+}

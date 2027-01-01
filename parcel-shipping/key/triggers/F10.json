@@ -1,0 +1,26 @@
+{
+  "id": "F10",
+  "breaks": "hang",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/transfers",
+      "repeat": 6,
+      "parallel": 6,
+      "variants": [
+        {
+          "from_depot_id": "dep-ber-01",
+          "to_depot_id": "dep-mun-01",
+          "shipment_count": 5,
+          "note": "Rebalance A->B"
+        },
+        {
+          "from_depot_id": "dep-mun-01",
+          "to_depot_id": "dep-ber-01",
+          "shipment_count": 5,
+          "note": "Rebalance B->A"
+        }
+      ]
+    }
+  ]
+}

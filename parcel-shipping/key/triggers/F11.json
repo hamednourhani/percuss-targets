@@ -1,0 +1,18 @@
+{
+  "id": "F11",
+  "breaks": "crash",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/manifests",
+      "repeat": 200,
+      "parallel": 1,
+      "json": {
+        "depot_id": "dep-ber-01",
+        "manifest_date": "2026-12-31",
+        "batch_code": "batch-{i}",
+        "shipment_ids": ["shp-0001", "shp-0002"]
+      }
+    }
+  ]
+}

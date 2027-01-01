@@ -1,0 +1,19 @@
+{
+  "claim": "Concurrent pickup scheduling triggers server errors",
+  "breaks": "error",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/pickups",
+      "json": {
+        "depot_id": "dep-ber-01",
+        "pickup_date": "2026-12-31",
+        "window_start": "09:00",
+        "window_end": "12:00",
+        "note": "Dock {i}"
+      },
+      "repeat": 40,
+      "parallel": 25
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+results
+tmp
+bin
+docs
+key
+*.md
+*.db
+*.db-wal
+*.db-shm
+run.sh
+.agents

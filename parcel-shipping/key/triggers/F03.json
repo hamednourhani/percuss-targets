@@ -1,0 +1,28 @@
+{
+  "claim": "Moderately sized parcel list in shipment creation exceeds 10s timeout",
+  "breaks": "hang",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/shipments",
+      "json": {
+        "depot_id": "dep-ber-01",
+        "destination_zone": "DE-BY",
+        "service_level": "standard",
+        "parcels": {
+          "$list": {
+            "of": {
+              "weight_kg": 2.5,
+              "length_cm": 30,
+              "width_cm": 20,
+              "height_cm": 15
+            },
+            "count": 34
+          }
+        }
+      },
+      "repeat": 1,
+      "parallel": 1
+    }
+  ]
+}

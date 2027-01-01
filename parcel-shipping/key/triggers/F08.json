@@ -1,0 +1,42 @@
+{
+  "id": "F08",
+  "breaks": "error",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/shipments",
+      "json": {
+        "depot_id": "dep-ber-01",
+        "destination_zone": "DE-BY",
+        "service_level": "standard",
+        "parcels": [
+          {
+            "weight_kg": 2.5,
+            "length_cm": 30,
+            "width_cm": 20,
+            "height_cm": 15
+          }
+        ]
+      },
+      "save": {
+        "sid": "/id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/shipments/{sid}/events",
+      "json": {
+        "event_type": "picked_up",
+        "depot_id": "dep-ber-01",
+        "note": "Scanned at dock"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/shipments/{sid}/cancel",
+      "json": {
+        "reason": "Customer requested cancellation"
+      }
+    }
+  ]
+}

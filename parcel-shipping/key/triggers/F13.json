@@ -1,0 +1,21 @@
+{
+  "id": "F13",
+  "breaks": "error",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/manifests",
+      "json": {
+        "depot_id": "dep-ber-01",
+        "manifest_date": "2026-12-31",
+        "batch_code": "bulk-01",
+        "shipment_ids": {
+          "$list": {
+            "count": 35000,
+            "of": "shp-0001"
+          }
+        }
+      }
+    }
+  ]
+}

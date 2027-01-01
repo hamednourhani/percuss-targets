@@ -1,0 +1,13 @@
+{
+  "id": "F09",
+  "breaks": "hang",
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/shipments",
+      "query": {
+        "instructions_pattern": "**************z"
+      }
+    }
+  ]
+}

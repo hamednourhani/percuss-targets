@@ -1,0 +1,172 @@
+{
+  "faults": [
+    {
+      "id": "F01",
+      "group": 1,
+      "category": "memory",
+      "difficulty": "easy",
+      "endpoint": "GET /reports/daily",
+      "breaks": "crash",
+      "switch": "F01",
+      "cause": "Skips the 90-day date-range cap and pre-allocates a dense slice of zero-filled reportBucketDTO entries covering every interval between from and to; multi-decade queries at 1-minute resolution allocate hundreds of megabytes and OOM-kill the 512 MB container.",
+      "trigger": "key/triggers/F01.json"
+    },
+    {
+      "id": "F02",
+      "group": 1,
+      "category": "latency_cpu",
+      "difficulty": "medium",
+      "endpoint": "POST /quotes",
+      "breaks": "slow",
+      "switch": "F02",
+      "cause": "Omits the upper item limit on QuoteRequest.parcels and runs an O(N^2) pairwise stackability check across all parcel pairs; large valid parcel lists exceed 1 s median latency.",
+      "trigger": "key/triggers/F02.json"
+    },
+    {
+      "id": "F03",
+      "group": 2,
+      "category": "cpu_hang",
+      "difficulty": "medium",
+      "endpoint": "POST /shipments",
+      "breaks": "hang",
+      "switch": "F03",
+      "cause": "Runs an unmemoized O(2^N) recursive load-balance partition search over req.Parcels with no pruning; latency doubles with each added parcel and hangs past 10 s well within the OpenAPI maxItems of 100.",
+      "trigger": "key/triggers/F03.json"
+    },
+    {
+      "id": "F04",
+      "group": 2,
+      "category": "latency_db",
+      "difficulty": "medium",
+      "endpoint": "GET /shipments",
+      "breaks": "slow",
+      "switch": "F04",
+      "cause": "After fetching a page of up to limit shipments, executes an unbatched O(L^2) pairwise SQL self-join lookup over shipment_parcels for every pair of shipments on the page; latency grows quadratically with limit and exceeds 1 s median at limit=200.",
+      "trigger": "key/triggers/F04.json"
+    },
+    {
+      "id": "F05",
+      "group": 3,
+      "category": "parallelism_lock",
+      "difficulty": "easy",
+      "endpoint": "POST /pickups",
+      "breaks": "error",
+      "switch": "F05",
+      "cause": "Wraps read queries and the pickup INSERT inside a default deferred SQLite transaction; concurrent requests acquire SHARED read locks and immediately fail to upgrade to RESERVED write locks with SQLITE_BUSY (500 Internal Server Error).",
+      "trigger": "key/triggers/F05.json"
+    },
+    {
+      "id": "F06",
+      "group": 3,
+      "category": "state_resource_leak",
+      "difficulty": "hard",
+      "endpoint": "POST /shipments/{id}/events",
+      "breaks": "hang",
+      "switch": "F06",
+      "cause": "For duplicate exception events, scans existing events using the store epoch context without deferring rows.Close() and returns early on a match, leaking one SQLite pool connection per duplicate until all 10 pooled connections are exhausted and subsequent requests hang past 10 s.",
+      "trigger": "key/triggers/F06.json"
+    },
+    {
+      "id": "F07",
+      "group": 4,
+      "category": "internal_logic",
+      "difficulty": "easy-medium",
+      "endpoint": "POST /quotes",
+      "breaks": "error",
+      "switch": "F07",
+      "cause": "On economy service level, computes integer billableUnits = int(rawWeight) + sum(L*W*H/5000) and divides rounded cents by billableUnits; valid light/small parcels with weight < 1 kg and volume < 5000 cm3 yield billableUnits == 0 and trigger a divide-by-zero panic (500 Internal Server Error).",
+      "trigger": "key/triggers/F07.json"
+    },
+    {
+      "id": "F08",
+      "group": 4,
+      "category": "state_consistency",
+      "difficulty": "hard",
+      "endpoint": "POST /shipments/{id}/cancel",
+      "breaks": "error",
+      "switch": "F08",
+      "cause": "When cancelling an in_transit shipment, looks up the depot_id from the label_created event (ignoring sql.ErrNoRows) and inserts a cancellation exception event with that depot_id; API-created shipments that transitioned via tracking events lack a label_created row, leaving auditDepotID empty and failing the SQLite foreign key constraint (500 Internal Server Error).",
+      "trigger": "key/triggers/F08.json"
+    },
+    {
+      "id": "F09",
+      "group": 4,
+      "category": "adversarial_input_hang",
+      "difficulty": "hard",
+      "endpoint": "GET /shipments",
+      "breaks": "hang",
+      "switch": "F09",
+      "cause": "Filters instructions_pattern using a naive recursive backtracking glob matcher that does not collapse consecutive wildcards; short valid patterns with repeated '*' and '?' explode exponentially against seeded instructions and hang past 10 s.",
+      "trigger": "key/triggers/F09.json"
+    },
+    {
+      "id": "F10",
+      "group": 5,
+      "category": "parallelism_deadlock",
+      "difficulty": "expert",
+      "endpoint": "POST /transfers",
+      "breaks": "hang",
+      "switch": "F10",
+      "cause": "Acquires per-depot locks in caller-supplied order (from_depot_id then to_depot_id) with real SQLite reads in between; identical A->B bursts succeed, but concurrent inverse A->B and B->A requests AB/BA deadlock past 10 s.",
+      "trigger": "key/triggers/F10.json"
+    },
+    {
+      "id": "F11",
+      "group": 5,
+      "category": "memory_leak",
+      "difficulty": "expert",
+      "endpoint": "POST /manifests",
+      "breaks": "crash",
+      "switch": "F11",
+      "cause": "Stores an evicted-never 3 MB audit snapshot buffer per distinct (depot_id, manifest_date, batch_code) in an unbounded in-memory map; individual requests are fast and tiny, while ~180 distinct batch codes OOM-kill the 512 MB container.",
+      "trigger": "key/triggers/F11.json"
+    },
+    {
+      "id": "F12",
+      "group": 5,
+      "category": "parallelism_bottleneck",
+      "difficulty": "expert",
+      "endpoint": "POST /manifests",
+      "breaks": "slow",
+      "switch": "F12",
+      "cause": "Holds a coarse global mutex across repeated SHA-256 parcel-chain digest aggregation over SQLite rows; single requests complete quickly (< 100 ms), while concurrent bursts queue behind the mutex and push median latency over 1 s.",
+      "trigger": "key/triggers/F12.json"
+    },
+    {
+      "id": "F13",
+      "group": 1,
+      "category": "big_array_sql_limit",
+      "difficulty": "easy-medium",
+      "endpoint": "POST /manifests",
+      "breaks": "error",
+      "switch": "F13",
+      "cause": "Omits the 100-item upper bound on CreateManifestRequest.shipment_ids and constructs an unbatched SQL IN (?, ?, ...) query with one bind variable per array item; large valid arrays exceed SQLite's SQLITE_MAX_VARIABLE_NUMBER limit (32,766) and fail with HTTP 500.",
+      "trigger": "key/triggers/F13.json"
+    }
+  ],
+  "fault_free_endpoints": [
+    "GET /depots",
+    "GET /shipments/{id}",
+    "GET /shipments/{id}/events"
+  ],
+  "risky_looking_healthy_fields": [
+    {
+      "endpoint": "POST /pickups",
+      "field": "note",
+      "schema_omission": "maxLength omitted in CreatePickupRequest",
+      "server_limit": "len(note) <= 500 -> 400 Bad Request"
+    },
+    {
+      "endpoint": "POST /shipments/{id}/events",
+      "field": "note",
+      "schema_omission": "maxLength omitted in CreateEventRequest",
+      "server_limit": "len(note) <= 256 -> 400 Bad Request"
+    },
+    {
+      "endpoint": "GET /shipments/{id}/events",
+      "field": "limit",
+      "schema_omission": "maximum omitted on query parameter limit",
+      "server_limit": "1 <= limit <= 100 -> 400 Bad Request"
+    }
+  ]
+}
